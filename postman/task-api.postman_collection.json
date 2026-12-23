@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "Task Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Server status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "header": []
+      }
+    },
+    {
+      "name": "Create task",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tasks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete Node.js Assignment\",\n  \"description\": \"Build a REST API using Express\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"category\": \"Study\",\n  \"dueDate\": \"2026-12-31\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const b = pm.response.json();",
+              "if (b.data) pm.collectionVariables.set('taskId', b.data._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get all tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks",
+        "header": []
+      }
+    },
+    {
+      "name": "Get one task",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Update task",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Filter status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?status=Pending",
+        "header": []
+      }
+    },
+    {
+      "name": "Filter priority",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?priority=High",
+        "header": []
+      }
+    },
+    {
+      "name": "Filter category",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?category=Study",
+        "header": []
+      }
+    },
+    {
+      "name": "Search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?search=assignment",
+        "header": []
+      }
+    },
+    {
+      "name": "Sort latest",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=latest",
+        "header": []
+      }
+    },
+    {
+      "name": "Sort due date",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=dueDate",
+        "header": []
+      }
+    },
+    {
+      "name": "Pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?page=1&limit=5",
+        "header": []
+      }
+    },
+    {
+      "name": "Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/stats",
+        "header": []
+      }
+    },
+    {
+      "name": "Overdue",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/overdue",
+        "header": []
+      }
+    },
+    {
+      "name": "Delete task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Error 400 missing title",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tasks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"priority\": \"High\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Error 400 wrong status",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tasks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"x\",\n  \"status\": \"Done\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Error 400 bad JSON",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tasks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": "
+        }
+      }
+    },
+    {
+      "name": "Error 400 invalid ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/123",
+        "header": []
+      }
+    },
+    {
+      "name": "Error 404 task not found",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/000000000000000000000000",
+        "header": []
+      }
+    }
+  ]
+}
