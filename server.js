@@ -15,14 +15,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get("/", (req, res) => {
-  res.send(`
-    <h1>Task Management REST API</h1>
-    <p>Built with Node.js, Express and MongoDB.</p>
-    <p><a href="/api/tasks">View tasks (JSON)</a></p>
-    <p><a href="https://github.com/priyadharshinikuppusamy860-design/task-management-system-1">Source code</a></p>
-  `);
-});
+app.get("/", (req, res) => res.sendFile(__dirname + "/index.html")); // frontend
 
 app.use("/api/tasks", taskRoutes);
 
