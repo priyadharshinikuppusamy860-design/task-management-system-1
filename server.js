@@ -16,7 +16,12 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-  res.status(200).json({ success: true, message: "Task Management API is running" });
+  res.send(`
+    <h1>Task Management REST API</h1>
+    <p>Built with Node.js, Express and MongoDB.</p>
+    <p><a href="/api/tasks">View tasks (JSON)</a></p>
+    <p><a href="https://github.com/priyadharshinikuppusamy860-design/task-management-system-1">Source code</a></p>
+  `);
 });
 
 app.use("/api/tasks", taskRoutes);
